@@ -666,8 +666,6 @@
             .price-amount { font-size: 2.5rem; }
             .portfolio-grid { grid-template-columns: 1fr; }
             .portfolio-header { justify-content: center; text-align: center; }
-            
-            .hanging-text-container { display: none; }
             .section-padding { padding: 80px 1.5rem; }
         }
 
@@ -741,8 +739,6 @@
                 
                 <!-- Hanging Text Curtain Element (อยู่ด้านในกรอบรูป) -->
                 <div id="hanging-text" class="hanging-text-container"></div>
-                
-                <!-- นำกล่องข้อความ Overlay ที่บังรูปภาพออกตามคำขอ -->
             </div>
         </div>
     </section>
@@ -995,8 +991,7 @@
             // ฟังก์ชันเตรียมข้อมูลพิกัด 
             let charData = [];
             function initTextPhysics() {
-                // ข้ามการคำนวณถ้ารันบนมือถือ (หน้าจอเล็กกว่า 768px)
-                if (window.innerWidth <= 768 || textContainer.offsetParent === null) return;
+                if (textContainer.offsetParent === null) return;
                 
                 charData = [];
                 const chars = textContainer.querySelectorAll('.h-char');
@@ -1018,21 +1013,20 @@
             // คำนวณใหม่เมื่อย่อขยายหน้าจอ
             window.addEventListener('resize', initTextPhysics);
 
-            // ดักจับการขยับเมาส์
-            textContainer.addEventListener('mousemove', (e) => {
+            // ฟังก์ชันคำนวณตำแหน่ง
+            function handlePointerMove(clientX, clientY) {
                 if (charData.length === 0) return;
                 
                 const rect = textContainer.getBoundingClientRect();
-                const mouseX = e.clientX - rect.left;
-                const mouseY = e.clientY - rect.top;
+                const mouseX = clientX - rect.left;
+                const mouseY = clientY - rect.top;
 
-                // ใช้ Request Animation Frame เพื่อความลื่นไหล
                 requestAnimationFrame(() => {
                     charData.forEach(c => {
                         const dx = mouseX - c.ox;
                         const dy = mouseY - c.oy;
                         const dist = Math.sqrt(dx * dx + dy * dy);
-                        const maxDist = 80; // รัศมีที่เมาส์จะมีผลกระทบ
+                        const maxDist = 80;
 
                         if (dist < maxDist) {
                             const force = (maxDist - dist) / maxDist;
@@ -1040,22 +1034,36 @@
                             const pushY = -(dy / dist) * force * 35;
                             
                             c.el.style.transform = `translate3d(${pushX}px, ${pushY}px, 0) scale(${1 + force * 0.5})`;
-                            c.el.style.color = '#ffffff'; // สว่างเป็นสีขาวเมื่อเมาส์ชี้
+                            c.el.style.color = '#ffffff'; 
                         } else {
                             c.el.style.transform = 'translate3d(0,0,0) scale(1)';
                             c.el.style.color = 'inherit';
                         }
                     });
                 });
+            }
+
+            // ดักจับเมาส์
+            textContainer.addEventListener('mousemove', (e) => {
+                handlePointerMove(e.clientX, e.clientY);
             });
 
-            // รีเซ็ตเมื่อเมาส์ออกจากพื้นที่
-            textContainer.addEventListener('mouseleave', () => {
+            // ดักจับทัชสกรีนบนมือถือ
+            textContainer.addEventListener('touchmove', (e) => {
+                const touch = e.touches[0];
+                handlePointerMove(touch.clientX, touch.clientY);
+            }, { passive: true });
+
+            // รีเซ็ตข้อความ
+            function resetText() {
                 charData.forEach(c => {
                     c.el.style.transform = 'translate3d(0,0,0) scale(1)';
                     c.el.style.color = 'inherit';
                 });
-            });
+            }
+
+            textContainer.addEventListener('mouseleave', resetText);
+            textContainer.addEventListener('touchend', resetText);
         }
     </script>
 </body>
