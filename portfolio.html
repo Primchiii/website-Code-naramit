@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code-naramit | บริการพัฒนาเว็บไซต์มืออาชีพ</title>
+    
+    <!-- นำเข้าฟอนต์ Noto Sans Thai จาก Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Light Theme Colors */
+            --bg-light: #F4F4F6;
+            --bg-white: #FFFFFF;
+            --text-dark: #111111;
+            --text-muted-light: #666666;
+            
+            /* Dark Theme Colors */
+            --bg-dark: #0A0A0A;
+            --card-dark: #161616;
+            --text-light: #FFFFFF;
+            --text-muted-dark: #888888;
+            
+            /* UI Elements */
+            --teal: #1D9E75;
+            --glass-blur: blur(12px);
+            --border-light: rgba(0, 0, 0, 0.05);
+            --border-dark: rgba(255, 255, 255, 0.05);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', 'Noto Sans Thai', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--bg-light);
+            overflow-x: hidden;
+        }
+
+        /* Utility Classes for Alternating Sections */
+        .section-dark {
+            background: var(--bg-dark);
+            color: var(--text-light);
+        }
+        .section-white {
+            background: var(--bg-white);
+            color: var(--text-dark);
+        }
+        .section-light {
+            background: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(244, 244, 246, 0.8);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            z-index: 1000;
+            border-bottom: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1001;
+        }
+
+        .nav-center {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.6;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        /* Language Switcher */
+        .lang-switch {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        .lang-switch span {
+            opacity: 0.4;
+            transition: opacity 0.3s;
+        }
+
+        .lang-switch span.active {
+            opacity: 1;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        /* Glass Buttons */
+        .glass-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .glass-btn-light {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            color: var(--text-dark);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .glass-btn-light:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-btn-dark {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+        }
+
+        .glass-btn-dark:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding-top: 140px;
+            padding-bottom: 100px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-left: 2rem;
+            padding-right: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            color: var(--text-dark);
+            opacity: 0.7;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* Hero Visual (Image + Hanging Text Wrapper) */
+        .hero-visual {
+            position: relative;
+            width: 100%;
+        }
+
+        .hero-image-box {
+            position: relative;
+            width: 100%;
+            height: 550px;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+        }
+
+        .hero-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .hero-image-box:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Hanging Text Curtain Effect (Inside Image Box) */
+        .hanging-text-container {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            font-weight: bold;
+            line-height: 1.2;
+            color: rgba(255, 255, 255, 0.25);
+            text-align: justify;
+            word-wrap: break-word;
+            z-index: 1;
+            padding: 15px;
+            cursor: crosshair;
+        }
+
+        .h-char {
+            display: inline-block;
+            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease, color 0.2s ease;
+            will-change: transform, opacity;
+            pointer-events: none;
+        }
+
+        /* Common Section Styling */
+        .section-padding {
+            padding: 100px 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        .text-center { text-align: center; }
+
+        /* Services Section (Dark) */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: var(--card-dark);
+            border: 1px solid var(--border-dark);
+            padding: 2.5rem;
+            border-radius: 30px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            background: #1f1f1f;
+            border-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .glass-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .glass-icon {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        .glass-icon svg {
+            width: 32px;
+            height: 32px;
+            stroke: var(--text-light);
+            stroke-width: 1.5;
+            fill: none;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .service-card p {
+            color: var(--text-muted-dark);
+            font-size: 0.95rem;
+        }
+
+        /* Portfolio Section (Light) - Browser UI Style */
+        .portfolio-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3.5rem;
+        }
+
+        .portfolio-item {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            transition: transform 0.4s ease;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-8px);
+        }
+
+        /* Computer/Browser Mockup (Remains Dark for contrast) */
+        .browser-mockup {
+            background: #111111;
+            border-radius: 16px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            transition: border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .portfolio-item:hover .browser-mockup {
+            border-color: rgba(0, 0, 0, 0.2);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .browser-header {
+            height: 38px;
+            background: #1A1A1A;
+            display: flex;
+            align-items: center;
+            padding: 0 1rem;
+            position: relative;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .browser-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .browser-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .browser-dot.red { background: #FF5F56; }
+        .browser-dot.yellow { background: #FFBD2E; }
+        .browser-dot.green { background: #27C93F; }
+
+        .browser-url {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0A0A0A;
+            color: var(--text-muted-dark);
+            font-size: 0.7rem;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-family: 'Courier New', Courier, monospace;
+            letter-spacing: 0.5px;
+            opacity: 0.7;
+        }
+
+        .browser-content {
+            position: relative;
+            aspect-ratio: 16/10;
+            overflow: hidden;
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .portfolio-item:hover .portfolio-img {
+            transform: scale(1.05);
+        }
+
+        /* Portfolio Info Below Mockup (Adjusted for Light Background) */
+        .portfolio-info {
+            display: flex;
+            flex-direction: column;
+            padding: 0 0.5rem;
+        }
+
+        .portfolio-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .portfolio-tag {
+            background: rgba(0, 0, 0, 0.05);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: var(--text-muted-light);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            letter-spacing: 0.5px;
+        }
+
+        .portfolio-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: var(--text-dark);
+            line-height: 1.3;
+        }
+
+        .portfolio-desc {
+            color: var(--text-muted-light);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .portfolio-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: gap 0.3s ease, color 0.3s ease;
+            align-self: flex-start;
+        }
+
+        .portfolio-link:hover {
+            gap: 0.8rem;
+            color: var(--teal);
+        }
+
+        /* Pricing Section (Dark) */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .price-card {
+            background: var(--card-dark);
+            border: 1px solid var(--border-dark);
+            padding: 3rem 2.5rem;
+            border-radius: 30px;
+            position: relative;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .price-card.featured {
+            border-color: rgba(255, 255, 255, 0.2);
+            background: #111;
+        }
+
+        .price-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: var(--text-light);
+            color: var(--text-dark);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .price-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .price-card .subtitle {
+            color: var(--text-muted-dark);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .price-amount {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            letter-spacing: -1px;
+        }
+
+        .price-amount small {
+            font-size: 1rem;
+            color: var(--text-muted-dark);
+            font-weight: 400;
+        }
+
+        .price-features {
+            list-style: none;
+            margin-bottom: 3rem;
+            flex-grow: 1;
+        }
+
+        .price-features li {
+            padding: 0.8rem 0;
+            color: var(--text-muted-dark);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--border-dark);
+        }
+
+        .price-features li:last-child {
+            border-bottom: none;
+        }
+
+        .price-features li:before {
+            content: "✦";
+            color: var(--text-light);
+            margin-right: 1rem;
+            font-size: 0.8rem;
+        }
+
+        .price-card .glass-btn-dark {
+            width: 100%;
+        }
+
+        /* Contact Section (Light) */
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-item a:hover {
+            opacity: 0.6;
+        }
+
+        .contact-item .glass-icon {
+            margin-bottom: 0;
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-item .glass-icon svg {
+            stroke: var(--text-dark);
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Footer (Dark) */
+        footer {
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border-dark);
+            color: var(--text-muted-dark);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 150px;
+            }
+            .hero-content p {
+                margin: 0 auto 2.5rem;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .hero-image-box {
+                height: 450px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-center {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(255, 255, 255, 0.98);
+                padding: 2rem;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav-center.active {
+                display: flex;
+            }
+            .nav-links {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            .nav-links a { font-size: 1.2rem; color: var(--text-dark) !important; }
+            .mobile-toggle {
+                display: block;
+            }
+            .nav-right .glass-btn { display: none; }
+            
+            .hero-content h1 { font-size: 3rem; }
+            .section-title { font-size: 2rem; }
+            .price-amount { font-size: 2.5rem; }
+            .portfolio-grid { grid-template-columns: 1fr; }
+            .portfolio-header { justify-content: center; text-align: center; }
+            .section-padding { padding: 80px 1.5rem; }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        /* Translation Fade Effect */
+        .translatable {
+            transition: opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <!-- โลโก้ ซ้ายสุด -->
+            <a href="#" class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Code-naramit
+            </a>
+            
+            <!-- เมนู ตรงกลาง -->
+            <div class="nav-center" id="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#services" class="translatable" data-th="บริการ" data-en="Services">บริการ</a></li>
+                    <li><a href="#portfolio" class="translatable" data-th="ผลงาน" data-en="Works">ผลงาน</a></li>
+                    <li><a href="#pricing" class="translatable" data-th="แพ็กเกจ" data-en="Pricing">แพ็กเกจ</a></li>
+                    <li><a href="#contact" class="translatable" data-th="ติดต่อเรา" data-en="Contact">ติดต่อเรา</a></li>
+                </ul>
+            </div>
+
+            <!-- ปุ่มเปลี่ยนภาษา และ CTA ขวาสุด -->
+            <div class="nav-right">
+                <a href="#contact" class="glass-btn glass-btn-light translatable" data-th="เริ่มต้นเลย →" data-en="Get Started →">เริ่มต้นเลย →</a>
+                <div class="lang-switch" id="lang-switch">
+                    <span class="active" data-lang="th">TH</span>|<span data-lang="en">EN</span>
+                </div>
+                <button class="mobile-toggle" id="mobile-toggle">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Light Background) -->
+    <section class="hero section-light">
+        <div class="hero-content animate-up">
+            <h1 class="translatable" data-th="มิติใหม่แห่ง<br>อนาคต" data-en="NEW<br>FUTURE<br>DIMENSION">มิติใหม่แห่ง<br>อนาคต</h1>
+            <p class="translatable" data-th="สัมผัสมิติใหม่ของการพัฒนาเว็บไซต์ นำธุรกิจของคุณเข้าสู่เทคโนโลยีล้ำสมัยและกำหนดนิยามใหม่ให้กับโลกดิจิทัลของคุณ" data-en="Experience a new dimension of web development. Immerse your business in cutting-edge technology and redefine your digital reality.">สัมผัสมิติใหม่ของการพัฒนาเว็บไซต์ นำธุรกิจของคุณเข้าสู่เทคโนโลยีล้ำสมัยและกำหนดนิยามใหม่ให้กับโลกดิจิทัลของคุณ</p>
+            <div class="hero-buttons">
+                <a href="#pricing" class="glass-btn glass-btn-light translatable" data-th="ดูแพ็กเกจ →" data-en="Get started →">ดูแพ็กเกจ →</a>
+                <a href="#portfolio" class="glass-btn glass-btn-light translatable" data-th="ดูตัวอย่างผลงาน" data-en="View Works" style="background: transparent; border: 1px solid rgba(0,0,0,0.2);">ดูตัวอย่างผลงาน</a>
+            </div>
+        </div>
+        
+        <!-- Wrapper สำหรับกล่องรูปและตัวหนังสือห้อย (Hanging Text) -->
+        <div class="hero-visual">
+            <div class="hero-image-box animate-up" style="animation-delay: 0.2s;">
+                <!-- รูปภาพพื้นหลัง (หน้าปก) -->
+                <img src="b786cf00-6b5e-48ca-8375-9445a4449cee.jpg" alt="Hero Image">
+                
+                <!-- Hanging Text Curtain Element (อยู่ด้านในกรอบรูป) -->
+                <div id="hanging-text" class="hanging-text-container"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section (Dark Background) -->
+    <section class="section-dark" id="services">
+        <div class="section-padding">
+            <h2 class="section-title text-center translatable" data-th="บริการของเรา" data-en="Explore The Future">บริการของเรา</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="glass-icon">
+                        <svg viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                    </div>
+                    <h3 class="translatable" data-th="ดีไซน์โดดเด่นสะดุดตา" data-en="Unmatched Immersion">ดีไซน์โดดเด่นสะดุดตา</h3>
+                    <p class="translatable" data-th="สร้างประสบการณ์ที่สมจริง ดึงดูดทุกสายตาด้วยเว็บไซต์ที่ออกแบบมาเพื่อธุรกิจของคุณโดยเฉพาะ" data-en="Experience lifelike environments that engage all your senses with our bespoke web applications.">สร้างประสบการณ์ที่สมจริง ดึงดูดทุกสายตาด้วยเว็บไซต์ที่ออกแบบมาเพื่อธุรกิจของคุณโดยเฉพาะ</p>
+                </div>
+                <div class="service-card">
+                    <div class="glass-icon">
+                        <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+                    </div>
+                    <h3 class="translatable" data-th="รองรับทุกอุปกรณ์" data-en="Seamless Integration">รองรับทุกอุปกรณ์</h3>
+                    <p class="translatable" data-th="เว็บไซต์ทำงานได้อย่างสมบูรณ์แบบทั้งบนคอมพิวเตอร์ แท็บเล็ต และสมาร์ทโฟน" data-en="Our solutions fit effortlessly into your daily business routine and existing ecosystems.">เว็บไซต์ทำงานได้อย่างสมบูรณ์แบบทั้งบนคอมพิวเตอร์ แท็บเล็ต และสมาร์ทโฟน</p>
+                </div>
+                <div class="service-card">
+                    <div class="glass-icon">
+                        <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    </div>
+                    <h3 class="translatable" data-th="เทคโนโลยีความเร็วสูง" data-en="Cutting-Edge Tech">เทคโนโลยีความเร็วสูง</h3>
+                    <p class="translatable" data-th="พัฒนาด้วยเฟรมเวิร์กสมัยใหม่ ให้เว็บไซต์โหลดเร็วและปลอดภัยระดับสากล" data-en="Designed for both casual users and professionals alike, utilizing the latest frameworks.">พัฒนาด้วยเฟรมเวิร์กสมัยใหม่ ให้เว็บไซต์โหลดเร็วและปลอดภัยระดับสากล</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section (Light Background) -->
+    <section class="section-light" id="portfolio">
+        <div class="section-padding">
+            <div class="portfolio-header">
+                <h2 class="section-title translatable" data-th="ผลงานเด่นของเรา" data-en="Featured Works" style="margin-bottom: 0;">ผลงานเด่นของเรา</h2>
+                <a href="#" class="glass-btn glass-btn-light translatable" data-th="ดูผลงานทั้งหมด" data-en="View All Projects">ดูผลงานทั้งหมด</a>
+            </div>
+            
+            <div class="portfolio-grid">
+                <!-- Project 1 -->
+                <div class="portfolio-item">
+                    <div class="browser-mockup">
+                        <div class="browser-header">
+                            <div class="browser-dots">
+                                <span class="browser-dot red"></span>
+                                <span class="browser-dot yellow"></span>
+                                <span class="browser-dot green"></span>
+                            </div>
+                            <div class="browser-url">booking.code-naramit.com</div>
+                        </div>
+                        <div class="browser-content">
+                            <img src="Screenshot 2026-08-18 154136.png" alt="Barber Shop System" class="portfolio-img" onerror="this.src='https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=800&auto=format&fit=crop'">
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">Web App</span>
+                            <span class="portfolio-tag">Booking System</span>
+                        </div>
+                        <h3 class="portfolio-title translatable" data-th="ระบบจองคิวร้านตัดผม" data-en="Barber Shop Booking">ระบบจองคิวร้านตัดผม</h3>
+                        <p class="portfolio-desc translatable" data-th="เว็บแอปพลิเคชันสำหรับให้ลูกค้าจองคิวออนไลน์ พร้อมหน้ากระดานจัดการสำหรับให้ช่างเลือกวันเวลาทำงานได้ด้วยตัวเอง" data-en="Online booking web application for customers with a custom dashboard for staff to manage their work schedules.">เว็บแอปพลิเคชันสำหรับให้ลูกค้าจองคิวออนไลน์ พร้อมหน้ากระดานจัดการสำหรับให้ช่างเลือกวันเวลาทำงานได้ด้วยตัวเอง</p>
+                        <a href="#" class="portfolio-link">
+                            <span class="translatable" data-th="ดูรายละเอียดโปรเจกต์" data-en="View Case Study">ดูรายละเอียดโปรเจกต์</span> 
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="portfolio-item">
+                    <div class="browser-mockup">
+                        <div class="browser-header">
+                            <div class="browser-dots">
+                                <span class="browser-dot red"></span>
+                                <span class="browser-dot yellow"></span>
+                                <span class="browser-dot green"></span>
+                            </div>
+                            <div class="browser-url">cat-quiz.code-naramit.com</div>
+                        </div>
+                        <div class="browser-content">
+                            <img src="https://images.unsplash.com/photo-1541364983171-a8ba01e95cfc?q=80&w=800&auto=format&fit=crop" alt="Interactive Cat Quiz" class="portfolio-img">
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">Interactive Design</span>
+                            <span class="portfolio-tag">Minimal & Cute</span>
+                        </div>
+                        <h3 class="portfolio-title translatable" data-th="แบบทดสอบทายนิสัยสายพันธุ์แมว" data-en="Cat Personality Quiz">แบบทดสอบทายนิสัยสายพันธุ์แมว</h3>
+                        <p class="portfolio-desc translatable" data-th="เว็บไซต์ควิซทำนายคาแรกเตอร์จากแมวกว่า 30 สายพันธุ์ ออกแบบ UI สไตล์มินิมอลผสานความน่ารักด้วยลายเส้นแบบ Doodle" data-en="Interactive quiz website predicting personalities based on 30+ cat breeds. Minimalist UI blended with cute doodle line art.">เว็บไซต์ควิซทำนายคาแรกเตอร์จากแมวกว่า 30 สายพันธุ์ ออกแบบ UI สไตล์มินิมอลผสานความน่ารักด้วยลายเส้นแบบ Doodle</p>
+                        <a href="#" class="portfolio-link">
+                            <span class="translatable" data-th="ดูรายละเอียดโปรเจกต์" data-en="View Case Study">ดูรายละเอียดโปรเจกต์</span> 
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="portfolio-item">
+                    <div class="browser-mockup">
+                        <div class="browser-header">
+                            <div class="browser-dots">
+                                <span class="browser-dot red"></span>
+                                <span class="browser-dot yellow"></span>
+                                <span class="browser-dot green"></span>
+                            </div>
+                            <div class="browser-url">iot-dashboard.code-naramit.com</div>
+                        </div>
+                        <div class="browser-content">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop" alt="Smart IoT Dashboard" class="portfolio-img">
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">Dashboard</span>
+                            <span class="portfolio-tag">IoT / ESP32</span>
+                        </div>
+                        <h3 class="portfolio-title translatable" data-th="ระบบแดชบอร์ดจัดการ IoT" data-en="Smart IoT Dashboard">ระบบแดชบอร์ดจัดการ IoT</h3>
+                        <p class="portfolio-desc translatable" data-th="ระบบควบคุมและมอนิเตอร์เซนเซอร์ผ่านอุปกรณ์ ESP32 และ ESP8266 แบบเรียลไทม์ พร้อมกราฟแสดงผลสถิติอย่างแม่นยำ" data-en="Real-time control and monitoring system for ESP32/ESP8266 sensors, featuring accurate statistical data visualization.">ระบบควบคุมและมอนิเตอร์เซนเซอร์ผ่านอุปกรณ์ ESP32 และ ESP8266 แบบเรียลไทม์ พร้อมกราฟแสดงผลสถิติอย่างแม่นยำ</p>
+                        <a href="#" class="portfolio-link">
+                            <span class="translatable" data-th="ดูรายละเอียดโปรเจกต์" data-en="View Case Study">ดูรายละเอียดโปรเจกต์</span> 
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="portfolio-item">
+                    <div class="browser-mockup">
+                        <div class="browser-header">
+                            <div class="browser-dots">
+                                <span class="browser-dot red"></span>
+                                <span class="browser-dot yellow"></span>
+                                <span class="browser-dot green"></span>
+                            </div>
+                            <div class="browser-url">shop.code-naramit.com</div>
+                        </div>
+                        <div class="browser-content">
+                            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=800&auto=format&fit=crop" alt="Minimal E-Commerce" class="portfolio-img">
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">E-Commerce</span>
+                            <span class="portfolio-tag">Minimal Luxury</span>
+                        </div>
+                        <h3 class="portfolio-title translatable" data-th="ร้านค้าออนไลน์สไตล์มินิมอล" data-en="Minimal E-Commerce">ร้านค้าออนไลน์สไตล์มินิมอล</h3>
+                        <p class="portfolio-desc translatable" data-th="แพลตฟอร์มช้อปปิ้งออนไลน์ที่เน้นความเรียบหรู ใช้งานง่าย และรองรับการชำระเงินทุกรูปแบบเพื่อประสบการณ์ที่ดีที่สุดของลูกค้า" data-en="An elegant online shopping platform emphasizing user experience, minimal aesthetics, and comprehensive payment gateways.">แพลตฟอร์มช้อปปิ้งออนไลน์ที่เน้นความเรียบหรู ใช้งานง่าย และรองรับการชำระเงินทุกรูปแบบเพื่อประสบการณ์ที่ดีที่สุดของลูกค้า</p>
+                        <a href="#" class="portfolio-link">
+                            <span class="translatable" data-th="ดูรายละเอียดโปรเจกต์" data-en="View Case Study">ดูรายละเอียดโปรเจกต์</span> 
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="portfolio-item">
+                    <div class="browser-mockup">
+                        <div class="browser-header">
+                            <div class="browser-dots">
+                                <span class="browser-dot red"></span>
+                                <span class="browser-dot yellow"></span>
+                                <span class="browser-dot green"></span>
+                            </div>
+                            <div class="browser-url">thai-desserts.code-naramit.com</div>
+                        </div>
+                        <div class="browser-content">
+                            <img src="https://images.unsplash.com/photo-1626200419109-31518f09d846?q=80&w=800&auto=format&fit=crop" alt="Thai Dessert Blog" class="portfolio-img">
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">Blog Platform</span>
+                            <span class="portfolio-tag">Cultural</span>
+                        </div>
+                        <h3 class="portfolio-title translatable" data-th="บล็อกสูตรขนมไทยโบราณ" data-en="Thai Dessert Blog">บล็อกสูตรขนมไทยโบราณ</h3>
+                        <p class="portfolio-desc translatable" data-th="เว็บไซต์รวบรวมข้อมูลและสูตรขนมไทยโบราณอย่าง ส้มจี๊ ฝอยทอง ดีไซน์ทันสมัยแต่ยังคงกลิ่นอายความเป็นไทย" data-en="A modern blog dedicated to preserving traditional Thai dessert recipes like Som-Jee, blending cultural heritage with contemporary design.">เว็บไซต์รวบรวมข้อมูลและสูตรขนมไทยโบราณอย่าง ส้มจี๊ ฝอยทอง ดีไซน์ทันสมัยแต่ยังคงกลิ่นอายความเป็นไทย</p>
+                        <a href="#" class="portfolio-link">
+                            <span class="translatable" data-th="ดูรายละเอียดโปรเจกต์" data-en="View Case Study">ดูรายละเอียดโปรเจกต์</span> 
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="portfolio-item">
+                    <div class="browser-mockup">
+                        <div class="browser-header">
+                            <div class="browser-dots">
+                                <span class="browser-dot red"></span>
+                                <span class="browser-dot yellow"></span>
+                                <span class="browser-dot green"></span>
+                            </div>
+                            <div class="browser-url">agency.code-naramit.com</div>
+                        </div>
+                        <div class="browser-content">
+                            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800&auto=format&fit=crop" alt="Corporate Agency" class="portfolio-img">
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">Corporate</span>
+                            <span class="portfolio-tag">Landing Page</span>
+                        </div>
+                        <h3 class="portfolio-title translatable" data-th="เว็บไซต์นำเสนอองค์กร" data-en="Corporate Agency Profile">เว็บไซต์นำเสนอองค์กร</h3>
+                        <p class="portfolio-desc translatable" data-th="เว็บไซต์แนะนำบริษัทที่สร้างความน่าเชื่อถือ ออกแบบให้ดูเป็นมืออาชีพ พร้อมระบบแอนิเมชันที่ดึงดูดสายตาสำหรับธุรกิจยุคใหม่" data-en="A professional corporate landing page designed to build trust and authority, featuring engaging animations for modern businesses.">เว็บไซต์แนะนำบริษัทที่สร้างความน่าเชื่อถือ ออกแบบให้ดูเป็นมืออาชีพ พร้อมระบบแอนิเมชันที่ดึงดูดสายตาสำหรับธุรกิจยุคใหม่</p>
+                        <a href="#" class="portfolio-link">
+                            <span class="translatable" data-th="ดูรายละเอียดโปรเจกต์" data-en="View Case Study">ดูรายละเอียดโปรเจกต์</span> 
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section (Dark Background) -->
+    <section class="section-dark" id="pricing">
+        <div class="section-padding">
+            <h2 class="section-title text-center translatable" data-th="แพ็กเกจดิจิทัล" data-en="Digital Packages">แพ็กเกจดิจิทัล</h2>
+            <div class="pricing-grid">
+                <!-- Package 1 -->
+                <div class="price-card">
+                    <h3>Landing Page</h3>
+                    <p class="subtitle translatable" data-th="เหมาะสำหรับการเริ่มต้น" data-en="Essential for beginners">เหมาะสำหรับการเริ่มต้น</p>
+                    <div class="price-amount">฿4,990<small class="translatable" data-th="/โปรเจกต์" data-en="/project">/โปรเจกต์</small></div>
+                    <ul class="price-features">
+                        <li class="translatable" data-th="เว็บไซต์หน้าเดียว (Single Page)" data-en="Single Page Application">เว็บไซต์หน้าเดียว (Single Page)</li>
+                        <li class="translatable" data-th="ดีไซน์ Minimal Luxury" data-en="Minimal Luxury Design">ดีไซน์ Minimal Luxury</li>
+                        <li class="translatable" data-th="ฟรี โดเมน & โฮสติ้ง 1 ปี" data-en="1 Year Domain & Hosting">ฟรี โดเมน & โฮสติ้ง 1 ปี</li>
+                        <li class="translatable" data-th="ดูแลซัพพอร์ต 30 วัน" data-en="30 Days Support">ดูแลซัพพอร์ต 30 วัน</li>
+                    </ul>
+                    <button class="glass-btn glass-btn-dark translatable" data-th="เลือกแพ็กเกจนี้" data-en="Select Plan">เลือกแพ็กเกจนี้</button>
+                </div>
+
+                <!-- Package 2 -->
+                <div class="price-card featured">
+                    <div class="featured-badge translatable" data-th="ยอดนิยม" data-en="Popular">ยอดนิยม</div>
+                    <h3>Business Web</h3>
+                    <p class="subtitle translatable" data-th="สำหรับบริษัทหรือธุรกิจขนาดกลาง" data-en="For growing companies">สำหรับบริษัทหรือธุรกิจขนาดกลาง</p>
+                    <div class="price-amount">฿9,990<small class="translatable" data-th="/โปรเจกต์" data-en="/project">/โปรเจกต์</small></div>
+                    <ul class="price-features">
+                        <li class="translatable" data-th="เว็บไซต์ 3-5 หน้า" data-en="3-5 Pages Structure">เว็บไซต์ 3-5 หน้า</li>
+                        <li class="translatable" data-th="ดีไซน์ทันสมัย มีลูกเล่น" data-en="Modern Interactive UI">ดีไซน์ทันสมัย มีลูกเล่น</li>
+                        <li class="translatable" data-th="ระบบแบบฟอร์มติดต่อ & แผนที่" data-en="Contact System & Maps">ระบบแบบฟอร์มติดต่อ & แผนที่</li>
+                        <li class="translatable" data-th="รองรับ SEO เบื้องต้น" data-en="Basic SEO Setup">รองรับ SEO เบื้องต้น</li>
+                    </ul>
+                    <button class="glass-btn glass-btn-dark translatable" data-th="เลือกแพ็กเกจนี้" data-en="Select Plan">เลือกแพ็กเกจนี้</button>
+                </div>
+
+                <!-- Package 3 -->
+                <div class="price-card">
+                    <h3>Custom System</h3>
+                    <p class="subtitle translatable" data-th="ระบบขนาดใหญ่ตามความต้องการ" data-en="Advanced requirements">ระบบขนาดใหญ่ตามความต้องการ</p>
+                    <div class="price-amount">฿30K+<small class="translatable" data-th="/ประเมินราคา" data-en="/custom">/ประเมินราคา</small></div>
+                    <ul class="price-features">
+                        <li class="translatable" data-th="ฟังก์ชันออกแบบเฉพาะตัว" data-en="Tailored Functionalities">ฟังก์ชันออกแบบเฉพาะตัว</li>
+                        <li class="translatable" data-th="ระบบหลังบ้านขั้นสูง (Dashboard)" data-en="Advanced Dashboard">ระบบหลังบ้านขั้นสูง (Dashboard)</li>
+                        <li class="translatable" data-th="เชื่อมต่อ API ภายนอก" data-en="API Integrations">เชื่อมต่อ API ภายนอก</li>
+                        <li class="translatable" data-th="บริการดูแลระบบพรีเมียม" data-en="Premium Support">บริการดูแลระบบพรีเมียม</li>
+                    </ul>
+                    <button class="glass-btn glass-btn-dark translatable" data-th="ติดต่อสอบถาม" data-en="Contact Us">ติดต่อสอบถาม</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section (Light Background) -->
+    <section class="section-light" id="contact" style="padding-top: 80px;">
+        <div class="section-padding text-center">
+            <h2 class="translatable" style="font-size: 3rem; font-weight: 700; margin-bottom: 1rem;" data-th="พร้อมก้าวสู่อนาคตดิจิทัลหรือยัง?" data-en="Ready to step into your digital future?">พร้อมก้าวสู่อนาคตดิจิทัลหรือยัง?</h2>
+            <p class="translatable" style="color: var(--text-muted-light); font-size: 1.1rem; margin-bottom: 3rem;" data-th="ติดต่อเราเพื่อเริ่มต้นสร้างแพลตฟอร์มแห่งอนาคตของคุณ" data-en="Connect with us to start building your next generation platform.">ติดต่อเราเพื่อเริ่มต้นสร้างแพลตฟอร์มแห่งอนาคตของคุณ</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <a href="mailto:hello@code-naramit.com">
+                        <div class="glass-icon">
+                            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+                        </div>
+                        hello@code-naramit.com
+                    </a>
+                </div>
+                <div class="contact-item">
+                    <a href="tel:+66812345678">
+                        <div class="glass-icon">
+                            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+                        </div>
+                        +66 81-234-5678
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Dark Background) -->
+    <footer class="section-dark">
+        <p class="translatable" data-th="&copy; 2024 Code-naramit. จุดสูงสุดของวิศวกรรมทางประสบการณ์" data-en="&copy; 2024 Code-naramit. The Apex of Immersive Engineering.">&copy; 2024 Code-naramit. จุดสูงสุดของวิศวกรรมทางประสบการณ์</p>
+    </footer>
+
+    <script>
+        /* ----------------------------------------------------
+           1. Language Switcher Logic
+        ---------------------------------------------------- */
+        const langBtns = document.querySelectorAll('#lang-switch span');
+        const translatableElements = document.querySelectorAll('.translatable');
+        let currentLang = 'th';
+
+        langBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const selectedLang = btn.getAttribute('data-lang');
+                if (selectedLang === currentLang) return;
+
+                langBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                translatableElements.forEach(el => el.style.opacity = '0');
+
+                setTimeout(() => {
+                    translatableElements.forEach(el => {
+                        el.innerHTML = el.getAttribute(`data-${selectedLang}`);
+                        el.style.opacity = '1';
+                    });
+                }, 300);
+
+                currentLang = selectedLang;
+            });
+        });
+
+        /* ----------------------------------------------------
+           2. Mobile Menu Toggle
+        ---------------------------------------------------- */
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navMenu = document.getElementById('nav-menu');
+
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileToggle.innerHTML = navMenu.classList.contains('active') ? '✕' : '☰';
+        });
+
+        /* ปิดเมนูเมื่อกดเลือกลิงก์บนมือถือ */
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileToggle.innerHTML = '☰';
+            });
+        });
+
+        /* ----------------------------------------------------
+           3. Navbar Scroll Effect
+        ---------------------------------------------------- */
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(255, 255, 255, 0.9)';
+                nav.style.boxShadow = '0 4px 30px rgba(0,0,0,0.05)';
+            } else {
+                nav.style.background = 'rgba(244, 244, 246, 0.8)';
+                nav.style.boxShadow = 'none';
+            }
+        });
+
+        /* ----------------------------------------------------
+           4. Hanging Text Interactive Physics (ม่านตัวอักษร)
+        ---------------------------------------------------- */
+        const textContainer = document.getElementById('hanging-text');
+        
+        if(textContainer) {
+            // คำว่า Code-naramit สร้างวนลูปให้เต็มพื้นที่กล่องรูป
+            const sampleText = "Code-naramit ".repeat(300); 
+            
+            // สร้าง <span> ครอบตัวอักษรแต่ละตัว
+            let htmlContent = '';
+            for (let i = 0; i < sampleText.length; i++) {
+                let char = sampleText[i];
+                if (char === ' ') {
+                    htmlContent += `<span class="h-char space">&nbsp;</span>`;
+                } else {
+                    htmlContent += `<span class="h-char">${char}</span>`;
+                }
+            }
+            textContainer.innerHTML = htmlContent;
+
+            // ฟังก์ชันเตรียมข้อมูลพิกัด 
+            let charData = [];
+            function initTextPhysics() {
+                if (textContainer.offsetParent === null) return;
+                
+                charData = [];
+                const chars = textContainer.querySelectorAll('.h-char');
+                chars.forEach(c => { c.style.transform = 'translate3d(0,0,0) scale(1)'; });
+                
+                setTimeout(() => {
+                    chars.forEach(char => {
+                        charData.push({
+                            el: char,
+                            ox: char.offsetLeft + char.offsetWidth / 2,
+                            oy: char.offsetTop + char.offsetHeight / 2
+                        });
+                    });
+                }, 100);
+            }
+
+            // รันครั้งแรกหลังโหลดหน้า
+            window.addEventListener('load', initTextPhysics);
+            // คำนวณใหม่เมื่อย่อขยายหน้าจอ
+            window.addEventListener('resize', initTextPhysics);
+
+            // ฟังก์ชันคำนวณตำแหน่ง
+            function handlePointerMove(clientX, clientY) {
+                if (charData.length === 0) return;
+                
+                const rect = textContainer.getBoundingClientRect();
+                const mouseX = clientX - rect.left;
+                const mouseY = clientY - rect.top;
+
+                requestAnimationFrame(() => {
+                    charData.forEach(c => {
+                        const dx = mouseX - c.ox;
+                        const dy = mouseY - c.oy;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        const maxDist = 80;
+
+                        if (dist < maxDist) {
+                            const force = (maxDist - dist) / maxDist;
+                            const pushX = -(dx / dist) * force * 35;
+                            const pushY = -(dy / dist) * force * 35;
+                            
+                            c.el.style.transform = `translate3d(${pushX}px, ${pushY}px, 0) scale(${1 + force * 0.5})`;
+                            c.el.style.color = '#ffffff'; 
+                        } else {
+                            c.el.style.transform = 'translate3d(0,0,0) scale(1)';
+                            c.el.style.color = 'inherit';
+                        }
+                    });
+                });
+            }
+
+            // ดักจับเมาส์
+            textContainer.addEventListener('mousemove', (e) => {
+                handlePointerMove(e.clientX, e.clientY);
+            });
+
+            // ดักจับทัชสกรีนบนมือถือ
+            textContainer.addEventListener('touchmove', (e) => {
+                const touch = e.touches[0];
+                handlePointerMove(touch.clientX, touch.clientY);
+            }, { passive: true });
+
+            // รีเซ็ตข้อความ
+            function resetText() {
+                charData.forEach(c => {
+                    c.el.style.transform = 'translate3d(0,0,0) scale(1)';
+                    c.el.style.color = 'inherit';
+                });
+            }
+
+            textContainer.addEventListener('mouseleave', resetText);
+            textContainer.addEventListener('touchend', resetText);
+        }
+    </script>
+</body>
+</html>

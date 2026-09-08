@@ -365,63 +365,110 @@
             font-size: 0.95rem;
         }
 
-        /* Portfolio Section (Dark) */
+        /* Portfolio Section (Dark) - Browser UI Style */
         .portfolio-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
-            margin-bottom: 3rem;
+            margin-bottom: 4rem;
             flex-wrap: wrap;
             gap: 1rem;
         }
 
         .portfolio-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3.5rem;
         }
 
-        .portfolio-card {
-            position: relative;
-            border-radius: 30px;
-            overflow: hidden;
-            background: var(--card-dark);
-            aspect-ratio: 4/3;
+        .portfolio-item {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            transition: transform 0.4s ease;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-8px);
+        }
+
+        /* Computer/Browser Mockup */
+        .browser-mockup {
+            background: #111111;
+            border-radius: 16px;
             border: 1px solid var(--border-dark);
-            cursor: pointer;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transition: border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .portfolio-item:hover .browser-mockup {
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .browser-header {
+            height: 38px;
+            background: #1A1A1A;
+            display: flex;
+            align-items: center;
+            padding: 0 1rem;
+            position: relative;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .browser-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .browser-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .browser-dot.red { background: #FF5F56; }
+        .browser-dot.yellow { background: #FFBD2E; }
+        .browser-dot.green { background: #27C93F; }
+
+        .browser-url {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0A0A0A;
+            color: var(--text-muted-dark);
+            font-size: 0.7rem;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-family: 'Courier New', Courier, monospace;
+            letter-spacing: 0.5px;
+            opacity: 0.7;
+        }
+
+        .browser-content {
+            position: relative;
+            aspect-ratio: 16/10;
+            overflow: hidden;
         }
 
         .portfolio-img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.6s ease;
-            opacity: 0.9;
+            object-position: top; /* จัดให้โชว์ส่วนบนสุดของเว็บ */
+            transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
 
-        .portfolio-card:hover .portfolio-img {
-            transform: scale(1.08);
-            opacity: 1;
+        .portfolio-item:hover .portfolio-img {
+            transform: scale(1.05);
         }
 
-        .portfolio-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(10, 10, 10, 0.95) 0%, rgba(10, 10, 10, 0.3) 60%, transparent 100%);
+        /* Portfolio Info Below Mockup */
+        .portfolio-info {
             display: flex;
             flex-direction: column;
-            justify-content: flex-end;
-            padding: 2.5rem;
-            transition: all 0.4s ease;
-        }
-
-        .portfolio-content {
-            transform: translateY(15px);
-            transition: all 0.4s ease;
-        }
-
-        .portfolio-card:hover .portfolio-content {
-            transform: translateY(0);
+            padding: 0 0.5rem;
         }
 
         .portfolio-tags {
@@ -432,27 +479,28 @@
         }
 
         .portfolio-tag {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(5px);
+            background: rgba(255, 255, 255, 0.05);
             padding: 0.3rem 0.8rem;
             border-radius: 20px;
             font-size: 0.75rem;
-            color: var(--text-light);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text-muted-dark);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             letter-spacing: 0.5px;
         }
 
         .portfolio-title {
-            font-size: 1.8rem;
+            font-size: 1.6rem;
             font-weight: 700;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.8rem;
             color: var(--text-light);
+            line-height: 1.3;
         }
 
         .portfolio-desc {
-            color: #CCCCCC;
+            color: var(--text-muted-dark);
             font-size: 0.95rem;
             margin-bottom: 1.5rem;
+            line-height: 1.7;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
@@ -467,11 +515,13 @@
             text-decoration: none;
             font-weight: 600;
             font-size: 0.95rem;
-            transition: gap 0.3s ease;
+            transition: gap 0.3s ease, color 0.3s ease;
+            align-self: flex-start;
         }
 
-        .portfolio-card:hover .portfolio-link {
+        .portfolio-link:hover {
             gap: 0.8rem;
+            color: var(--teal);
         }
 
         /* Pricing Section (Dark) */
@@ -743,7 +793,7 @@
         </div>
     </section>
 
-    <!-- Services Section (Dark Background - ตรง ไม่โค้ง) -->
+    <!-- Services Section (Dark Background) -->
     <section class="section-dark" id="services">
         <div class="section-padding">
             <h2 class="section-title text-center translatable" data-th="บริการของเรา" data-en="Explore The Future">บริการของเรา</h2>
@@ -773,57 +823,83 @@
         </div>
     </section>
 
-    <!-- Portfolio Section (Dark Background - ตรง ไม่โค้ง) -->
+    <!-- Portfolio Section (Dark Background - สไตล์ Browser) -->
     <section class="section-dark" id="portfolio">
         <div class="section-padding">
             <div class="portfolio-header">
-                <h2 class="section-title translatable" data-th="ผลงานเด่นของเรา" data-en="Featured Works">ผลงานเด่นของเรา</h2>
+                <h2 class="section-title translatable" data-th="ผลงานเด่นของเรา" data-en="Featured Works" style="margin-bottom: 0;">ผลงานเด่นของเรา</h2>
                 <a href="#" class="glass-btn glass-btn-dark translatable" data-th="ดูผลงานทั้งหมด" data-en="View All Projects">ดูผลงานทั้งหมด</a>
             </div>
             
             <div class="portfolio-grid">
                 <!-- Project 1 -->
-                <div class="portfolio-card">
-                    <img src="Screenshot 2026-08-18 154136.png" alt="Barber Shop System" class="portfolio-img">
-                    <div class="portfolio-overlay">
-                        <div class="portfolio-content">
-                            <div class="portfolio-tags">
-                                <span class="portfolio-tag">Web App</span>
-                                <span class="portfolio-tag">Booking System</span>
+                <div class="portfolio-item">
+                    <!-- Browser Mockup -->
+                    <div class="browser-mockup">
+                        <div class="browser-header">
+                            <div class="browser-dots">
+                                <span class="browser-dot red"></span>
+                                <span class="browser-dot yellow"></span>
+                                <span class="browser-dot green"></span>
                             </div>
-                            <h3 class="portfolio-title translatable" data-th="ระบบจองคิวร้านตัดผม" data-en="Barber Shop Booking">ระบบจองคิวร้านตัดผม</h3>
-                            <p class="portfolio-desc translatable" data-th="เว็บแอปพลิเคชันสำหรับให้ลูกค้าจองคิวออนไลน์ พร้อมหน้ากระดานจัดการสำหรับให้ช่างเลือกวันเวลาทำงานได้ด้วยตัวเอง" data-en="Online booking web application for customers with a custom dashboard for staff to manage their work schedules.">เว็บแอปพลิเคชันสำหรับให้ลูกค้าจองคิวออนไลน์ พร้อมหน้ากระดานจัดการสำหรับให้ช่างเลือกวันเวลาทำงานได้ด้วยตัวเอง</p>
-                            <a href="#" class="portfolio-link">
-                                <span class="translatable" data-th="ดูรายละเอียดโปรเจกต์" data-en="View Case Study">ดูรายละเอียดโปรเจกต์</span> 
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                            </a>
+                            <div class="browser-url">booking.code-naramit.com</div>
                         </div>
+                        <div class="browser-content">
+                            <img src="Screenshot 2026-08-18 154136.png" alt="Barber Shop System" class="portfolio-img">
+                        </div>
+                    </div>
+                    
+                    <!-- Content ด้านล่างจอ -->
+                    <div class="portfolio-info">
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">Web App</span>
+                            <span class="portfolio-tag">Booking System</span>
+                        </div>
+                        <h3 class="portfolio-title translatable" data-th="ระบบจองคิวร้านตัดผม" data-en="Barber Shop Booking">ระบบจองคิวร้านตัดผม</h3>
+                        <p class="portfolio-desc translatable" data-th="เว็บแอปพลิเคชันสำหรับให้ลูกค้าจองคิวออนไลน์ พร้อมหน้ากระดานจัดการสำหรับให้ช่างเลือกวันเวลาทำงานได้ด้วยตัวเอง" data-en="Online booking web application for customers with a custom dashboard for staff to manage their work schedules.">เว็บแอปพลิเคชันสำหรับให้ลูกค้าจองคิวออนไลน์ พร้อมหน้ากระดานจัดการสำหรับให้ช่างเลือกวันเวลาทำงานได้ด้วยตัวเอง</p>
+                        <a href="#" class="portfolio-link">
+                            <span class="translatable" data-th="ดูรายละเอียดโปรเจกต์" data-en="View Case Study">ดูรายละเอียดโปรเจกต์</span> 
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
                     </div>
                 </div>
 
                 <!-- Project 2 -->
-                <div class="portfolio-card">
-                    <img src="https://images.unsplash.com/photo-1541364983171-a8ba01e95cfc?q=80&w=1000&auto=format&fit=crop" alt="Interactive Cat Quiz" class="portfolio-img">
-                    <div class="portfolio-overlay">
-                        <div class="portfolio-content">
-                            <div class="portfolio-tags">
-                                <span class="portfolio-tag">Interactive Design</span>
-                                <span class="portfolio-tag">Minimal & Cute</span>
+                <div class="portfolio-item">
+                    <!-- Browser Mockup -->
+                    <div class="browser-mockup">
+                        <div class="browser-header">
+                            <div class="browser-dots">
+                                <span class="browser-dot red"></span>
+                                <span class="browser-dot yellow"></span>
+                                <span class="browser-dot green"></span>
                             </div>
-                            <h3 class="portfolio-title translatable" data-th="แบบทดสอบทายนิสัยสายพันธุ์แมว" data-en="Cat Personality Quiz">แบบทดสอบทายนิสัยสายพันธุ์แมว</h3>
-                            <p class="portfolio-desc translatable" data-th="เว็บไซต์ควิซทำนายคาแรกเตอร์จากแมวกว่า 30 สายพันธุ์ ออกแบบ UI สไตล์มินิมอลผสานความน่ารักด้วยลายเส้นแบบ Doodle" data-en="Interactive quiz website predicting personalities based on 30+ cat breeds. Minimalist UI blended with cute doodle line art.">เว็บไซต์ควิซทำนายคาแรกเตอร์จากแมวกว่า 30 สายพันธุ์ ออกแบบ UI สไตล์มินิมอลผสานความน่ารักด้วยลายเส้นแบบ Doodle</p>
-                            <a href="#" class="portfolio-link">
-                                <span class="translatable" data-th="ดูรายละเอียดโปรเจกต์" data-en="View Case Study">ดูรายละเอียดโปรเจกต์</span> 
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                            </a>
+                            <div class="browser-url">cat-quiz.code-naramit.com</div>
                         </div>
+                        <div class="browser-content">
+                            <img src="https://images.unsplash.com/photo-1541364983171-a8ba01e95cfc?q=80&w=1000&auto=format&fit=crop" alt="Interactive Cat Quiz" class="portfolio-img">
+                        </div>
+                    </div>
+
+                    <!-- Content ด้านล่างจอ -->
+                    <div class="portfolio-info">
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">Interactive Design</span>
+                            <span class="portfolio-tag">Minimal & Cute</span>
+                        </div>
+                        <h3 class="portfolio-title translatable" data-th="แบบทดสอบทายนิสัยสายพันธุ์แมว" data-en="Cat Personality Quiz">แบบทดสอบทายนิสัยสายพันธุ์แมว</h3>
+                        <p class="portfolio-desc translatable" data-th="เว็บไซต์ควิซทำนายคาแรกเตอร์จากแมวกว่า 30 สายพันธุ์ ออกแบบ UI สไตล์มินิมอลผสานความน่ารักด้วยลายเส้นแบบ Doodle" data-en="Interactive quiz website predicting personalities based on 30+ cat breeds. Minimalist UI blended with cute doodle line art.">เว็บไซต์ควิซทำนายคาแรกเตอร์จากแมวกว่า 30 สายพันธุ์ ออกแบบ UI สไตล์มินิมอลผสานความน่ารักด้วยลายเส้นแบบ Doodle</p>
+                        <a href="#" class="portfolio-link">
+                            <span class="translatable" data-th="ดูรายละเอียดโปรเจกต์" data-en="View Case Study">ดูรายละเอียดโปรเจกต์</span> 
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Pricing Section (Dark Background - ตรง ไม่โค้ง) -->
+    <!-- Pricing Section (Dark Background) -->
     <section class="section-dark" id="pricing">
         <div class="section-padding">
             <h2 class="section-title text-center translatable" data-th="แพ็กเกจดิจิทัล" data-en="Digital Packages">แพ็กเกจดิจิทัล</h2>
